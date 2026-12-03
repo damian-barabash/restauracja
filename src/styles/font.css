@@ -1,0 +1,19 @@
+/*
+ * Krój marki: Founders Grotesk Condensed Semibold (Klim Type Foundry) — licencja web.
+ * Po pobraniu plików z konta Klim wgraj je do public/fonts/ i odkomentuj blok poniżej.
+ * Reszta strony przełączy się sama (zmienna --font w global.css zaczyna się od tej nazwy).
+ */
+/*
+@font-face {
+  font-family: 'Founders Grotesk Condensed';
+  src: url('/fonts/founders-grotesk-condensed-semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Founders Grotesk Condensed';
+  src: url('/fonts/founders-grotesk-condensed-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+*/

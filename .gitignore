@@ -1,0 +1,18 @@
+node_modules
+dist
+.vite-react-ssg-temp
+.env
+.env.local
+.secrets
+.DS_Store
+*.log
+.qc
+
+# oferta (pliki robocze, nie część strony)
+oferta/
+
+# oryginały zdjęć (lista źródeł: assets/photos/SOURCES.txt); na stronie są gotowe WebP w public/img
+assets/photos/*.jpg
+
+# licencjonowane pliki fontu (Founders Grotesk Condensed) — nie trafiają do publicznego repo
+public/fonts/*.woff2
