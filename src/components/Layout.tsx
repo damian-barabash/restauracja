@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 import { Doodle } from './Doodle'
 import { Hours } from './Hours'
 import Motion from './Motion'
+import Transitions from './Transitions'
 
 export type Handle = { id: PageId | '404'; alt: Record<Locale, string> }
 
@@ -229,6 +230,7 @@ export default function Layout({ locale }: { locale: Locale }) {
       </nav>
       <ScrollRestoration />
       <Motion />
+      <Transitions />
     </>
   )
 }

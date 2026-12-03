@@ -1422,6 +1422,67 @@ html.lenis {
   }
 }
 
+/* ───────── przejścia między podstronami (klasy dodaje Transitions.tsx) */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  background: var(--green);
+  transform: translateX(-101%);
+  transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+/* złota kreska na krawędzi kurtyny + sygnet pośrodku */
+.curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3px;
+  background: var(--gold);
+}
+.curtain svg {
+  width: clamp(56px, 7vw, 96px);
+  height: auto;
+  color: var(--gold);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s, transform 0.5s;
+}
+.pt-in .curtain {
+  transform: none;
+  pointer-events: auto;
+}
+.pt-in .curtain svg {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+@media (min-width: 1180px) {
+  /* na komputerze kurtyna wyjeżdża spod lewej kolumny i zakrywa tylko treść */
+  .curtain {
+    inset: 0 0 0 var(--side);
+  }
+}
+/* zmiana języka: wszystko poza logo rozmywa się i gaśnie, po chwili wraca w drugim języku */
+.shell,
+.side > :not(.side-logo),
+.top-nav,
+.dock {
+  transition: opacity 0.32s ease, filter 0.32s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lt-out .shell,
+.lt-out .side > :not(.side-logo),
+.lt-out .top-nav,
+.lt-out .dock {
+  opacity: 0;
+  filter: blur(10px);
+}
+.lt-out .shell {
+  transform: translateY(14px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
