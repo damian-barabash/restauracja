@@ -4,7 +4,6 @@ import { Seo } from '../components/Seo'
 import { PageHead } from '../components/PageHead'
 import { Pic } from '../components/Pic'
 import { Gallery } from '../components/Gallery'
-import { Doodle } from '../components/Doodle'
 import { ReserveLink } from '../components/Layout'
 
 const c = {
@@ -22,7 +21,6 @@ const c = {
   d1: { pl: 'Plastry wołowiny w ciepłym świetle', en: 'Slices of beef in warm light' },
   l1: { pl: 'Ser pleśniowy z figami i orzechami', en: 'Blue cheese with figs and walnuts' },
   l2: { pl: 'Stoliki nakryte białymi obrusami przy oknie', en: 'Tables with white cloths by the window' },
-  picAlt: { pl: 'Deser z malinami na ciemnym talerzu', en: 'A raspberry dessert on a dark plate' },
 } satisfies Record<string, T>
 
 export default function Menu({ locale: l }: { locale: Locale }) {
@@ -78,19 +76,14 @@ export default function Menu({ locale: l }: { locale: Locale }) {
                 ))}
               </div>
               {i === 0 && (
-                <>
-                  <Gallery
-                    layout="b"
-                    shots={[
-                      { name: 'dish-salmon', alt: c.a1[l] },
-                      { name: 'dish-steak', alt: c.a2[l] },
-                      { name: 'dessert-caramel', alt: c.a3[l] },
-                    ]}
-                  />
-                  <Pic name="dish-dessert" alt={c.picAlt[l]} className="menu-pic" tag={ui.sample[l]} focus="50% 55%" sizes="(min-width: 1200px) 1200px, 100vw">
-                    <Doodle name="flower" className="on-pic menu-doodle cut" />
-                  </Pic>
-                </>
+                <Gallery
+                  layout="b"
+                  shots={[
+                    { name: 'dish-salmon', alt: c.a1[l] },
+                    { name: 'dish-steak', alt: c.a2[l] },
+                    { name: 'dessert-caramel', alt: c.a3[l] },
+                  ]}
+                />
               )}
               {i === 2 && (
                 <Gallery

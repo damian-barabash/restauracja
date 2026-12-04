@@ -23,7 +23,7 @@ export type Award = { name: string; detail?: T; url?: string }
 
 export const settings = {
   name: 'Dyletanci',
-  tagline: { pl: 'Restauracja i wine bar · Warszawa', en: 'Restaurant & wine bar · Warsaw' } as T,
+  tagline: { pl: 'Restauracja · Warszawa', en: 'Restaurant · Warsaw' } as T,
   street: 'ul. Koszykowa 47',
   city: '00-659 Warszawa',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dyletanci+Koszykowa+47+Warszawa',

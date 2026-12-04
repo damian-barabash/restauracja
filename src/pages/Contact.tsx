@@ -1,11 +1,11 @@
 import { ui, type Locale, type T } from '../i18n'
 import { settings } from '../content/site'
 import { Seo } from '../components/Seo'
-import { PageHead } from '../components/PageHead'
 import { Pic } from '../components/Pic'
 import { Doodle } from '../components/Doodle'
 import { Hours } from '../components/Hours'
 import { ReserveLink } from '../components/Layout'
+import { MapCard } from '../components/MapCard'
 
 const c = {
   title: { pl: 'Kontakt', en: 'Contact' },
@@ -13,13 +13,8 @@ const c = {
     pl: 'Dyletanci, ul. Koszykowa 47, Warszawa. Godziny otwarcia, telefon, e-mail, dojazd oraz rezerwacje grupowe i sala prywatna.',
     en: 'Dyletanci, Koszykowa 47, Warsaw. Opening hours, phone, e-mail, directions, group bookings and the private room.',
   },
-  lead: { pl: 'Najszybciej zadzwonić. Na e-maile odpisujemy tego samego dnia.', en: 'Calling is quickest. We answer e-mails the same day.' },
   phone: { pl: 'Telefon', en: 'Phone' },
   getH: { pl: 'Dojazd', en: 'Getting here' },
-  get: {
-    pl: 'Jesteśmy w Śródmieściu, kilka minut pieszo od stacji metra Politechnika i przystanków przy placu Konstytucji. Samochód najlepiej zostawić w strefie płatnego parkowania przy Koszykowej.',
-    en: 'We are in central Warsaw, a few minutes’ walk from Politechnika metro station and the stops at Plac Konstytucji. If you drive, use the paid street parking along Koszykowa.',
-  },
   groupH: { pl: 'Grupy i sala prywatna', en: 'Groups & private room' },
   group: {
     pl: 'Kolacje firmowe, urodziny i degustacje ustalamy indywidualnie: menu, wina i godzinę. Napisz, ile osób i jaki termin, a odezwiemy się z propozycją.',
@@ -35,10 +30,9 @@ export default function Contact({ locale: l }: { locale: Locale }) {
   return (
     <>
       <Seo locale={l} id="contact" title={c.title[l]} description={c.desc[l]} />
-      <PageHead no="05" title={c.title[l]} lead={c.lead[l]} doodle="welcome" />
-
-      <section className="band band-light">
-        <div className="wrap contact">
+      <section className="band contact-band">
+        <div className="wrap">
+          <h1 className="no">{c.title[l]}</h1>
           <div className="contact-main">
             <div>
               <h2>{ui.address[l]}</h2>
@@ -47,7 +41,7 @@ export default function Contact({ locale: l }: { locale: Locale }) {
                 <br />
                 {settings.city}
               </p>
-              <a className="btn btn-green" href={settings.mapsUrl} target="_blank" rel="noopener">
+              <a className="btn btn-gold" href={settings.mapsUrl} target="_blank" rel="noopener">
                 {ui.directions[l]}
               </a>
             </div>
@@ -57,21 +51,29 @@ export default function Contact({ locale: l }: { locale: Locale }) {
                 <a href={`tel:${settings.phoneHref}`}>{settings.phone}</a>
               </p>
               <p>{settings.phoneBooking[l]}</p>
+            </div>
+            <div>
               <h2>E-mail</h2>
               <p className="big">
                 <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </p>
             </div>
-            <div>
+          </div>
+          <div className="contact-hours">
+            <div className="contact-hours-side">
               <h2>{ui.hours[l]}</h2>
-              <Hours locale={l} />
+              <Doodle name="welcome" className="contact-doodle" />
             </div>
+            <Hours locale={l} />
           </div>
+        </div>
+      </section>
+
+      <section className="band band-light">
+        <div className="wrap contact">
           <Pic name="brand-sign" alt={c.alt[l]} className="wide-pic" sizes="(min-width: 1200px) 1200px, 100vw" focus="50% 50%" />
-          <div className="split">
-            <h2 className="h-xl">{c.getH[l]}</h2>
-            <p className="lead">{c.get[l]}</p>
-          </div>
+          <h2 className="sr-only">{c.getH[l]}</h2>
+          <MapCard locale={l} />
         </div>
       </section>
 

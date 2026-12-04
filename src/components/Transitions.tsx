@@ -32,7 +32,7 @@ export default function Transitions() {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const a = (e.target as Element).closest?.('a')
-      if (!a || a.target || a.hasAttribute('download')) return
+      if (!a || a.target || a.hasAttribute('download') || a.hasAttribute('data-lb')) return
       const url = new URL(a.href, location.href)
       if (url.origin !== location.origin) return
       const clean = (p: string) => p.replace(/\/$/, '') || '/'
