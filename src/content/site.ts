@@ -57,23 +57,23 @@ export const settings = {
   },
 }
 
-/** Wyróżnienia wg grafiki od klienta (2026-12-07). Logotypy: assets/awards → public/img/awards. Link do Star Wine List — do uzupełnienia. */
+/** Wyróżnienia wg grafiki od klienta (2026-12-07). Logotypy: assets/awards (skrypt clean.py) → public/img/awards. Link do Star Wine List — do uzupełnienia. */
 export const awards: Award[] = [
   {
     name: 'MICHELIN Sommelier Award 2025',
     url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
-    logo: { src: 'michelin-sommelier-2025', w: 175, h: 170 },
+    logo: { src: 'michelin-sommelier-2025', w: 162, h: 162 },
   },
-  { name: 'Star Wine List 2026', logo: { src: 'star-wine-list-2026', w: 104, h: 182 } },
+  { name: 'Star Wine List 2026', logo: { src: 'star-wine-list-2026', w: 107, h: 186 } },
   {
     name: 'MICHELIN Guide 2026',
     url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
-    logo: { src: 'michelin-guide-2026', w: 168, h: 168 },
+    logo: { src: 'michelin-guide-2026', w: 170, h: 169 },
   },
   {
     name: 'The World’s 50 Best Discovery',
     url: 'https://www.theworlds50best.com/discovery/Establishments/Poland/Warsaw/Dyletanci.html',
-    logo: { src: '50best-discovery', w: 220, h: 69 },
+    logo: { src: '50best-discovery', w: 222, h: 71 },
   },
 ]
 

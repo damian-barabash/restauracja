@@ -2163,6 +2163,27 @@ html.lb-lock body {
   height: 46px;
   padding-bottom: 8px;
 }
+/* telefon: logotypy rozłożone na całą szerokość */
+@media (max-width: 699px) {
+  :root {
+    --top-h: 125px; /* 64 + 60 + 1 */
+  }
+  .awards-bar .wrap {
+    height: 60px;
+    padding-block: 4px 12px;
+  }
+  .awards-bar .badges {
+    flex: 1;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .awards-bar .badges li {
+    height: 44px;
+  }
+  .awards-bar .badges li.is-wide {
+    height: 25px;
+  }
+}
 @media (min-width: 1180px) {
   .side .badges {
     margin: calc(clamp(16px, 3.4vh, 34px) * -0.35) 0 0;
