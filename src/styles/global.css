@@ -1478,7 +1478,7 @@ html.lenis {
   transition: opacity 0.32s ease, filter 0.32s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .lt-out .shell,
-.lt-out .side > :not(.side-logo),
+.lt-out .side > :not(.side-logo):not(.badges),
 .lt-out .top-nav,
 .lt-out .dock {
   opacity: 0;
@@ -2118,5 +2118,46 @@ html.lb-lock body {
 @media (max-width: 699px) {
   .lb-cap {
     padding-inline: 52px;
+  }
+}
+
+/* ───────── wyróżnienia jako logotypy pod logo w lewej kolumnie (grafika od klienta 2026-12-07) */
+.badges {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .badges {
+    list-style: none;
+    margin: calc(clamp(16px, 3.4vh, 34px) * -0.35) 0 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 0.8vw, 12px);
+    width: 100%;
+    max-width: 270px;
+  }
+  .badges li {
+    flex: 0 1 auto;
+    min-width: 0;
+    height: clamp(36px, 6.4vh, 54px);
+  }
+  .badges li.is-wide {
+    height: clamp(20px, 3.4vh, 28px);
+  }
+  .badges a,
+  .badges img {
+    display: block;
+    height: 100%;
+  }
+  .badges img {
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .badges a {
+    transition: opacity 0.2s;
+  }
+  .badges a:hover {
+    opacity: 0.8;
   }
 }

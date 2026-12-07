@@ -36,6 +36,30 @@ export function Awards({ className = '' }: { className?: string }) {
   )
 }
 
+/** lewa kolumna: logotypy wyróżnień pod logo restauracji */
+export function AwardBadges() {
+  return (
+    <ul className="badges">
+      {awards
+        .filter((a) => a.logo)
+        .map((a) => {
+          const img = <img src={`${import.meta.env.BASE_URL}img/awards/${a.logo!.src}.webp`} width={a.logo!.w} height={a.logo!.h} alt={a.name} loading="eager" decoding="async" />
+          return (
+            <li key={a.name} className={a.logo!.w > a.logo!.h * 2 ? 'is-wide' : undefined}>
+              {a.url ? (
+                <a href={a.url} target="_blank" rel="noopener" title={a.name}>
+                  {img}
+                </a>
+              ) : (
+                img
+              )}
+            </li>
+          )
+        })}
+    </ul>
+  )
+}
+
 export default function Layout({ locale }: { locale: Locale }) {
   const matches = useMatches()
   const handle = (matches[matches.length - 1]?.handle ?? { id: 'home', alt: { pl: '/', en: '/en' } }) as Handle
@@ -100,6 +124,7 @@ export default function Layout({ locale }: { locale: Locale }) {
         <Link className="side-logo" to={href(locale, 'home')} aria-label="Dyletanci">
           <Logo />
         </Link>
+        <AwardBadges />
         <nav className="side-nav" aria-label={ui.nav[locale]}>
           {NAV.map((n) => (
             <NavLink key={n.id} to={href(locale, n.id)}>
@@ -135,7 +160,6 @@ export default function Layout({ locale }: { locale: Locale }) {
               Facebook
             </a>
           </p>
-          <Awards />
         </div>
       </aside>
 

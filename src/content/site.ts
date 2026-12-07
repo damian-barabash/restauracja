@@ -19,7 +19,8 @@ export type MenuCard = {
   sections: MenuSection[]
 }
 export type Person = { id: string; name: string; role: T; bio: T; photo?: string }
-export type Award = { name: string; detail?: T; url?: string }
+/** logo: plik w public/img/awards (WebP z przezroczystym tłem), w, h — proporcje do rezerwacji miejsca */
+export type Award = { name: string; detail?: T; url?: string; logo?: { src: string; w: number; h: number } }
 
 export const settings = {
   name: 'Dyletanci',
@@ -56,11 +57,24 @@ export const settings = {
   },
 }
 
-/** Nazwy i lata do potwierdzenia przez restaurację — logotypy wyróżnień dostarczy klient. */
+/** Wyróżnienia wg grafiki od klienta (2026-12-07). Logotypy: assets/awards → public/img/awards. Link do Star Wine List — do uzupełnienia. */
 export const awards: Award[] = [
-  { name: 'MICHELIN Guide', url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci' },
-  { name: 'Gault&Millau', url: 'https://www.gaultmillau.com/restaurant/dyletanci' },
-  { name: 'The World’s 50 Best Discovery', url: 'https://www.theworlds50best.com/discovery/Establishments/Poland/Warsaw/Dyletanci.html' },
+  {
+    name: 'MICHELIN Sommelier Award 2025',
+    url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
+    logo: { src: 'michelin-sommelier-2025', w: 175, h: 170 },
+  },
+  { name: 'Star Wine List 2026', logo: { src: 'star-wine-list-2026', w: 104, h: 182 } },
+  {
+    name: 'MICHELIN Guide 2026',
+    url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
+    logo: { src: 'michelin-guide-2026', w: 168, h: 168 },
+  },
+  {
+    name: 'The World’s 50 Best Discovery',
+    url: 'https://www.theworlds50best.com/discovery/Establishments/Poland/Warsaw/Dyletanci.html',
+    logo: { src: '50best-discovery', w: 220, h: 69 },
+  },
 ]
 
 const it = (pl: string, en: string, price?: string, unit?: T): MenuItem => ({ name: { pl, en }, price, unit, available: true })
