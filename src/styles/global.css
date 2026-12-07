@@ -9,7 +9,7 @@
   --line-dark: rgb(36 64 47 / 0.22);
   --font: 'Founders Grotesk Condensed', 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
   --pad: clamp(20px, 4vw, 56px);
-  --top-h: 98px;
+  --top-h: 111px; /* 64 nagłówek + 46 pasek wyróżnień + 1 linia */
 }
 
 *,
@@ -1141,7 +1141,7 @@ a.card:hover {
 }
 @media (min-width: 1000px) {
   :root {
-    --top-h: 106px;
+    --top-h: 119px;
   }
   body {
     padding-bottom: 0;
@@ -2121,43 +2121,59 @@ html.lb-lock body {
   }
 }
 
-/* ───────── wyróżnienia jako logotypy pod logo w lewej kolumnie (grafika od klienta 2026-12-07) */
+/* ───────── wyróżnienia jako logotypy (grafika od klienta 2026-12-07) */
 .badges {
-  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.badges li {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 34px;
+}
+.badges li.is-wide {
+  height: 19px;
+}
+.badges a,
+.badges img {
+  display: block;
+  height: 100%;
+}
+.badges img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.badges a {
+  transition: opacity 0.2s;
+}
+.badges a:hover {
+  opacity: 0.8;
+}
+/* telefon/tablet: pasek pod nagłówkiem — same logotypy, bez linii nad nimi */
+.awards-bar {
+  border-top: 0;
+}
+.awards-bar .wrap {
+  height: 46px;
+  padding-bottom: 8px;
 }
 @media (min-width: 1180px) {
-  .badges {
-    list-style: none;
+  .side .badges {
     margin: calc(clamp(16px, 3.4vh, 34px) * -0.35) 0 0;
-    padding: 0;
-    display: flex;
-    align-items: center;
     gap: clamp(8px, 0.8vw, 12px);
     width: 100%;
     max-width: 270px;
   }
-  .badges li {
-    flex: 0 1 auto;
-    min-width: 0;
+  .side .badges li {
     height: clamp(36px, 6.4vh, 54px);
   }
-  .badges li.is-wide {
+  .side .badges li.is-wide {
     height: clamp(20px, 3.4vh, 28px);
-  }
-  .badges a,
-  .badges img {
-    display: block;
-    height: 100%;
-  }
-  .badges img {
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-  .badges a {
-    transition: opacity 0.2s;
-  }
-  .badges a:hover {
-    opacity: 0.8;
   }
 }

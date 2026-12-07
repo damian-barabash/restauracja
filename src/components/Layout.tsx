@@ -36,7 +36,7 @@ export function Awards({ className = '' }: { className?: string }) {
   )
 }
 
-/** lewa kolumna: logotypy wyróżnień pod logo restauracji */
+/** logotypy wyróżnień: pod logo w lewej kolumnie (komputer) i w pasku pod nagłówkiem (telefon, tablet) */
 export function AwardBadges() {
   return (
     <ul className="badges">
@@ -114,7 +114,7 @@ export default function Layout({ locale }: { locale: Locale }) {
         <div className="awards-bar">
           <div className="wrap">
             <span className="awards-label">{ui.awards[locale]}</span>
-            <Awards />
+            <AwardBadges />
           </div>
         </div>
       </header>
