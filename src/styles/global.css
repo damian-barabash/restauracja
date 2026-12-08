@@ -1700,49 +1700,6 @@ html.lenis {
   line-height: 1.05;
   text-transform: uppercase;
 }
-.mapcard-ways {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-.mapcard-ways li {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 1.35;
-}
-.mapcard-ways strong {
-  display: block;
-  font-weight: 650;
-}
-.mapcard-ico {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid var(--gold);
-  color: var(--gold);
-  font-weight: 700;
-  font-size: 15px;
-}
-.mapcard-ico svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.mapcard-ico-m {
-  background: var(--gold);
-  color: var(--green);
-}
 .mapcard .row {
   margin-top: auto;
 }
@@ -1825,14 +1782,6 @@ html.lenis {
 .cards-home .card {
   padding: clamp(24px, 2.4vw, 36px);
   gap: 14px;
-}
-.cards-home .card-no {
-  font-size: 14px;
-  font-weight: 600;
-  font-stretch: 75%;
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  opacity: 0.8;
 }
 .cards-home h3 {
   display: flex;
@@ -2197,4 +2146,14 @@ html.lb-lock body {
   .side .badges li.is-wide {
     height: clamp(20px, 3.4vh, 28px);
   }
+}
+
+/* poprawki tekstów klienta 2026-12-08 */
+.wine-intro {
+  font-size: clamp(17px, 1.25vw, 19px);
+  line-height: 1.55;
+}
+.person .lead + .lead,
+.split-text .lead + .lead {
+  margin-top: 1em;
 }

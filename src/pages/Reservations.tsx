@@ -13,18 +13,17 @@ const c = {
     pl: 'Zarezerwuj stolik w restauracji Dyletanci w Warszawie: online, telefonicznie lub e-mailem. Osobne informacje dla większych grup.',
     en: 'Book a table at Dyletanci in Warsaw: online, by phone or by e-mail. Separate information for larger groups.',
   },
-  lead: { pl: 'Stolik do 8 osób zarezerwujesz online w minutę.', en: 'Tables for up to 8 guests can be booked online in a minute.' },
-  onlineH: { pl: 'Rezerwacja online', en: 'Book online' },
+  onlineH: { pl: 'Rezerwacje indywidualne:', en: 'Book online' },
   open: { pl: 'Przejdź do rezerwacji', en: 'Go to booking' },
   pending: {
     pl: 'Tu pojawi się moduł rezerwacji restauracji. Do tego czasu zapraszamy telefonicznie lub e-mailem.',
     en: 'The restaurant’s booking module will appear here. Until then, please call or e-mail us.',
   },
-  otherH: { pl: 'Wolisz zadzwonić?', en: 'Prefer to call?' },
-  groupH: { pl: 'Więcej niż 8 osób', en: 'More than 8 guests' },
+  otherH: { pl: 'Rezerwacje grupowe (ponad 8 osób):', en: 'Prefer to call?' },
+  groupH: { pl: 'Przestrzeń na wyłączność:', en: 'More than 8 guests' },
   group: {
-    pl: 'Większe grupy i salę prywatną rezerwujemy indywidualnie, żeby dobrać menu i wina.',
-    en: 'Larger parties and the private room are booked individually so we can plan the menu and wines.',
+    pl: 'Na życzenie możemy wydzielić część restauracji i zaaranżować ją na wyłączność dla Państwa i Państwa gości.',
+    en: 'For larger parties, we arrange the menu and wines individually. On request, we can set aside part of the restaurant for the exclusive use of you and your guests.',
   },
   groupCta: { pl: 'Rezerwacje grupowe', en: 'Group bookings' },
 } satisfies Record<string, T>
@@ -48,7 +47,7 @@ export default function Reservations({ locale: l }: { locale: Locale }) {
   return (
     <>
       <Seo locale={l} id="reservations" title={c.title[l]} description={c.desc[l]} />
-      <PageHead no="06" title={c.title[l]} lead={c.lead[l]} doodle="bell" />
+      <PageHead title={c.title[l]} doodle="bell" />
       <section className="band band-light">
         <div className="wrap resv">
           <div className="resv-main">
@@ -80,10 +79,15 @@ export default function Reservations({ locale: l }: { locale: Locale }) {
             <div className="resv-group">
               <h2>{c.groupH[l]}</h2>
               <p>{c.group[l]}</p>
-              <p>{settings.groups.hours[l]}</p>
-              <Link className="btn btn-line-green" to={`${href(l, 'contact')}#grupy`}>
-                {c.groupCta[l]}
-              </Link>
+              {/* w wersji PL (poprawki klienta 2026-12-08) bez godzin i przycisku — EN zostaje wg angielskiej części dokumentu */}
+              {l === 'en' && (
+                <>
+                  <p>{settings.groups.hours[l]}</p>
+                  <Link className="btn btn-line-green" to={`${href(l, 'contact')}#grupy`}>
+                    {c.groupCta[l]}
+                  </Link>
+                </>
+              )}
             </div>
           </aside>
         </div>

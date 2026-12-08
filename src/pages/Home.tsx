@@ -8,21 +8,24 @@ import { Doodle } from '../components/Doodle'
 import { ReserveLink } from '../components/Layout'
 
 const c = {
-  title: { pl: 'Dyletanci · restauracja w Warszawie', en: 'Dyletanci · restaurant in Warsaw' },
+  title: { pl: 'Dyletanci · Precyzja w kuchni. Charakter wina. Swoboda przy stole.', en: 'Dyletanci · restaurant in Warsaw' },
   desc: {
     pl: 'Restauracja Dyletanci, ul. Koszykowa 47 w Warszawie. Sezonowa kuchnia, ponad 1100 win, menu degustacyjne i lunch. Sprawdź godziny, menu i zarezerwuj stolik.',
     en: 'Dyletanci restaurant, Koszykowa 47, Warsaw. Seasonal cooking, more than 1,100 wines, a tasting menu and lunch. Check opening hours, see the menu and book a table.',
   },
   h1: { pl: 'Prosta kuchnia. Bardzo długa karta win.', en: 'Simple cooking. A very long wine list.' },
   heroAlt: { pl: 'Sala restauracji wieczorem, ciepłe światło lamp nad stolikami', en: 'The dining room in the evening, warm lamplight over the tables' },
-  ideaNo: { pl: 'Idea', en: 'The idea' },
-  ideaH: { pl: 'Produkt mówi pierwszy. My mu nie przerywamy.', en: 'The product speaks first. We don’t interrupt.' },
+  ideaH: { pl: 'Precyzja w kuchni. Charakter wina. Swoboda przy stole.', en: 'Precision in the kitchen. Character in the wine. Ease at the table.' },
   ideaP: {
-    pl: 'Gotujemy z tego, co akurat jest najlepsze: warzyw z własnego gospodarstwa w Magnuszewie, ryb, dziczyzny. Karta jest krótka i zmienia się razem z sezonem, czasem dwa razy w ciągu dnia.',
-    en: 'We cook with whatever is at its best: vegetables from our own farm in Magnuszew, fish, game. The menu is short and moves with the season, sometimes twice in one day.',
+    pl: 'Dyletanci przy Koszykowej 47 w Warszawie to miejsce dla nowych odkryć, ale i powrotów do ulubionych smaków. Rafał Hreczaniuk i Artur Ogrodziński tworzą menu, w którym sezon, pochodzenie składników i świadomy dobór technik nadają ton każdemu daniu. Nagradzani sommelierzy - Jan Winiarski i Ola Harabasz - pomagają gościom odkrywać jedną z największych kart win w Polsce zgodnie z ich własnym gustem.',
+    en: 'Dyletanci at Koszykowa 47 in Warsaw is a place for new discoveries and for returning to favourite flavours. Rafał Hreczaniuk and Artur Ogrodziński create a menu in which seasonality, the origin of ingredients and a thoughtful choice of techniques shape every dish. Award-winning sommeliers Jan Winiarski and Ola Harabasz help guests explore one of Poland’s largest wine lists according to their own tastes.',
+  },
+  ideaP2: {
+    pl: 'Kuchnia i wino Dyletantów uzupełniają się, ale każde z nich zasługuje również na osobną uwagę. Tu wiedza i dbałość o detale pozostawiają przestrzeń na to, co spontaniczne: rozmowę, kolejny kieliszek, a nawet zmianę planów.',
+    en: 'The food and wine at Dyletanci complement each other, yet each deserves attention in its own right. Here, expertise and attention to detail leave room for spontaneity: conversation, another glass of wine or even a change of plans.',
   },
   menuNo: { pl: 'Menu', en: 'Menu' },
-  alcNote: { pl: 'Karta sezonowa, zmienia się razem z dostawami', en: 'A seasonal menu that changes with the deliveries' },
+  alcNote: { pl: 'Karta sezonowa', en: 'A seasonal menu that changes with the deliveries' },
   galNo: { pl: 'Atmosfera', en: 'Atmosphere' },
   g1: { pl: 'Sala z zielenią i stolikami nakrytymi do kolacji', en: 'A dining room with greenery and tables laid for dinner' },
   g2: { pl: 'Goście wznoszą toast kieliszkami wina', en: 'Guests raising a toast with wine glasses' },
@@ -54,11 +57,11 @@ export default function Home({ locale: l }: { locale: Locale }) {
       <section className="band band-light">
         <div className="wrap split">
           <div>
-            <p className="no">{c.ideaNo[l]}</p>
             <h2 className="h-xl">{c.ideaH[l]}</h2>
           </div>
           <div className="split-text">
             <p className="lead">{c.ideaP[l]}</p>
+            <p className="lead">{c.ideaP2[l]}</p>
             <Doodle name="cheese" className="idea-doodle" />
           </div>
         </div>
@@ -68,9 +71,8 @@ export default function Home({ locale: l }: { locale: Locale }) {
         <div className="wrap">
           <h2 className="sr-only">{c.menuNo[l]}</h2>
           <div className="cards cards-home">
-            {menu.map((m, i) => (
+            {menu.map((m) => (
               <Link key={m.id} className="card" to={`${href(l, 'menu')}#${m.id}`}>
-                <span className="card-no">0{i + 1}</span>
                 <h3>{m.name[l]}</h3>
                 <p>{m.when ? m.when[l] : c.alcNote[l]}</p>
                 <span className="card-more">{ui.seeMenu[l]}</span>

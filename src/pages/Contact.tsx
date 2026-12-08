@@ -15,9 +15,10 @@ const c = {
   },
   phone: { pl: 'Telefon', en: 'Phone' },
   getH: { pl: 'Dojazd', en: 'Getting here' },
-  groupH: { pl: 'Grupy i sala prywatna', en: 'Groups & private room' },
+  groupNo: { pl: 'Rezerwacje grupowe', en: 'Group bookings' },
+  groupH: { pl: 'Rezerwacje grupowe i przestrzeń na wyłączność', en: 'Group bookings & exclusive-use space' },
   group: {
-    pl: 'Kolacje firmowe, urodziny i degustacje ustalamy indywidualnie: menu, wina i godzinę. Napisz, ile osób i jaki termin, a odezwiemy się z propozycją.',
+    pl: 'Kolacje firmowe, urodziny i degustacje ustalamy indywidualnie: menu, wina i godzinę. Mamy też możliwość wydzielenia prywatnej przestrzeni.',
     en: 'Company dinners, birthdays and tastings are arranged individually: menu, wines and timing. Tell us the date and the number of guests and we will come back with a proposal.',
   },
   groupWho: { pl: 'Rezerwacje grupowe prowadzi', en: 'Group bookings are handled by' },
@@ -80,7 +81,7 @@ export default function Contact({ locale: l }: { locale: Locale }) {
       <section className="band band-gold" id="grupy">
         <div className="wrap split">
           <div>
-            <p className="no">{settings.groups.hours[l]}</p>
+            <p className="no">{l === 'pl' ? c.groupNo[l] : settings.groups.hours[l]}</p>
             <h2 className="h-xl">{c.groupH[l]}</h2>
           </div>
           <div className="split-text">
@@ -90,7 +91,7 @@ export default function Contact({ locale: l }: { locale: Locale }) {
             </p>
             <div className="row">
               <a className="btn btn-green" href={`mailto:${settings.email}?subject=${encodeURIComponent(c.subject[l])}`}>
-                {c.write[l]}
+                {l === 'pl' ? settings.email : c.write[l]}
               </a>
               <ReserveLink locale={l} className="btn btn-line-green" />
             </div>

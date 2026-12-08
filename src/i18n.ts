@@ -26,8 +26,8 @@ export const href = (l: Locale, id: PageId) => {
 export const NAV: { id: PageId; label: T }[] = [
   { id: 'menu', label: { pl: 'Menu', en: 'Menu' } },
   { id: 'wine', label: { pl: 'Karta win', en: 'Wine list' } },
-  { id: 'sommeliers', label: { pl: 'Sommelierzy', en: 'Sommeliers' } },
-  { id: 'chefs', label: { pl: 'Szefowie kuchni', en: 'Chefs' } },
+  { id: 'sommeliers', label: { pl: 'Sommeliers', en: 'Sommeliers' } },
+  { id: 'chefs', label: { pl: 'Chefs', en: 'Chefs' } },
   { id: 'contact', label: { pl: 'Kontakt', en: 'Contact' } },
 ]
 

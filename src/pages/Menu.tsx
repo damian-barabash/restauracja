@@ -56,7 +56,7 @@ export default function Menu({ locale: l }: { locale: Locale }) {
                 {m.sections.length === 1 && <Pic name="steak-dark" alt={c.d1[l]} className="solo-pic" tag={ui.sample[l]} />}
                 {m.sections.map((s) => (
                   <div key={s.name.pl} className="msec">
-                    <h3>{s.name[l]}</h3>
+                    {m.sections.length > 1 && <h3>{s.name[l]}</h3>}
                     <ul>
                       {s.items.map((it) => (
                         <li key={it.name.pl} className={it.available === false ? 'is-off' : undefined}>

@@ -8,7 +8,7 @@ import { Doodle, type DoodleName } from '../components/Doodle'
 
 const portrait: T = { pl: 'Portret po sesji zdjęciowej', en: 'Portrait coming after the photo shoot' }
 
-function People({ locale: l, id, no, title, lead, desc, people, doodle, frame, next }: { locale: Locale; id: PageId; no: string; title: T; lead: T; desc: T; people: Person[]; doodle: DoodleName; frame: DoodleName[]; next: { id: PageId; label: T } }) {
+function People({ locale: l, id, no, title, lead, desc, people, doodle, frame, next }: { locale: Locale; id: PageId; no?: string; title: T; lead: T; desc: T; people: Person[]; doodle: DoodleName; frame: DoodleName[]; next: { id: PageId; label: T } }) {
   return (
     <>
       <Seo locale={l} id={id} title={title[l]} description={desc[l]} />
@@ -27,8 +27,12 @@ function People({ locale: l, id, no, title, lead, desc, people, doodle, frame, n
               )}
               <div>
                 <p className="no">{p.role[l]}</p>
-                {p.name !== '—' && <h2 className="h-xl">{p.name}</h2>}
-                <p className="lead">{p.bio[l]}</p>
+                <h2 className="h-xl">{p.name}</h2>
+                {p.bio[l].split('\n\n').map((t, k) => (
+                  <p key={k} className="lead">
+                    {t}
+                  </p>
+                ))}
               </div>
             </article>
           ))}
@@ -68,7 +72,6 @@ export function Chefs({ locale }: { locale: Locale }) {
     <People
       locale={locale}
       id="chefs"
-      no="04"
       title={{ pl: 'Szefowie kuchni', en: 'Chefs' }}
       lead={{ pl: 'Krótka karta, własne warzywa i dużo cierpliwości do produktu.', en: 'A short menu, home-grown vegetables and a lot of patience with the product.' }}
       desc={{ pl: 'Szefowie kuchni restauracji Dyletanci: Rafał Hreczaniuk i Artur Ogrodziński. Sezonowa kuchnia z własnych warzyw.', en: 'The chefs of Dyletanci: Rafał Hreczaniuk and Artur Ogrodziński. Seasonal cooking with home-grown vegetables.' }}

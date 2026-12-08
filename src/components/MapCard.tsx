@@ -28,12 +28,6 @@ const C = {
 
 const t = {
   label: { pl: 'Dojazd', en: 'Getting here' },
-  metroH: { pl: 'Metro M1 Politechnika', en: 'Metro M1 Politechnika' },
-  metro: { pl: 'kilka minut pieszo', en: 'a few minutes on foot' },
-  tramH: { pl: 'Tramwaje i autobusy', en: 'Trams and buses' },
-  tram: { pl: 'przystanki przy placu Konstytucji', en: 'stops at Plac Konstytucji' },
-  carH: { pl: 'Samochód', en: 'By car' },
-  car: { pl: 'strefa płatnego parkowania przy Koszykowej', en: 'paid street parking along Koszykowa' },
   route: { pl: 'Wyznacz trasę', en: 'Get directions' },
   apple: { pl: 'Apple Maps', en: 'Apple Maps' },
   mapLabel: { pl: 'Mapa: Dyletanci, ul. Koszykowa 47, Warszawa', en: 'Map: Dyletanci, Koszykowa 47, Warsaw' },
@@ -158,37 +152,6 @@ export function MapCard({ locale: l }: { locale: Locale }) {
           <br />
           {settings.city}
         </p>
-        <ul className="mapcard-ways">
-          <li>
-            <span className="mapcard-ico mapcard-ico-m" aria-hidden="true">
-              M
-            </span>
-            <span>
-              <strong>{t.metroH[l]}</strong>
-              {t.metro[l]}
-            </span>
-          </li>
-          <li>
-            <span className="mapcard-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm-3 8h16M8 21l2-3m6 3-2-3M8 15h.01M16 15h.01" />
-              </svg>
-            </span>
-            <span>
-              <strong>{t.tramH[l]}</strong>
-              {t.tram[l]}
-            </span>
-          </li>
-          <li>
-            <span className="mapcard-ico" aria-hidden="true">
-              P
-            </span>
-            <span>
-              <strong>{t.carH[l]}</strong>
-              {t.car[l]}
-            </span>
-          </li>
-        </ul>
         <div className="row">
           <a className="btn btn-gold" href={googleRoute} target="_blank" rel="noopener">
             {t.route[l]}

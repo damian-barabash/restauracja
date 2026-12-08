@@ -42,36 +42,36 @@ export const settings = {
   reservation: { provider: 'OpenTable', url: '', widgetRid: '' },
   /** 0 = poniedziałek. Puste = nieczynne. */
   hours: [
-    [['17:30', '23:00']],
-    [['12:00', '15:00'], ['17:30', '23:00']],
-    [['12:00', '15:00'], ['17:30', '23:00']],
-    [['12:00', '15:00'], ['17:30', '23:00']],
-    [['12:00', '15:00'], ['17:30', '23:00']],
-    [['17:30', '23:00']],
+    [['17:00', '23:00']],
+    [['17:00', '23:00']],
+    [],
+    [['12:00', '15:00'], ['17:00', '23:00']],
+    [['12:00', '15:00'], ['17:00', '23:00']],
+    [['17:00', '23:00']],
     [],
   ] as string[][][],
-  phoneBooking: { pl: 'Rezerwacje telefoniczne: 10:00–22:00', en: 'Phone bookings: 10:00–22:00' } as T,
+  phoneBooking: { pl: 'Rezerwacje telefoniczne: 10:00–21:00', en: 'Phone bookings: 10:00–21:00' } as T,
   groups: {
     contact: 'Agnieszka Cieśla-Długołęcka',
     hours: { pl: 'Rezerwacje grupowe: 10:00–17:00', en: 'Group bookings: 10:00–17:00' } as T,
   },
 }
 
-/** Wyróżnienia wg grafiki od klienta (2026-12-07). Logotypy: assets/awards (skrypt clean.py) → public/img/awards. Link do Star Wine List — do uzupełnienia. */
+/** Wyróżnienia wg grafiki od klienta (2026-12-07), nazwy i kolejność wg poprawek tekstów (2026-12-08). Logotypy: assets/awards (skrypt clean.py) → public/img/awards. Link do Star Wine List — do uzupełnienia. */
 export const awards: Award[] = [
   {
-    name: 'MICHELIN Sommelier Award 2025',
+    name: 'MICHELIN Guide 2026 – Restaurant Selection',
+    url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
+    logo: { src: 'michelin-guide-2026', w: 170, h: 169 },
+  },
+  {
+    name: 'MICHELIN Guide Poland 2025 – Sommelier Award',
     url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
     logo: { src: 'michelin-sommelier-2025', w: 162, h: 162 },
   },
   { name: 'Star Wine List 2026', logo: { src: 'star-wine-list-2026', w: 107, h: 186 } },
   {
-    name: 'MICHELIN Guide 2026',
-    url: 'https://guide.michelin.com/pl/en/masovia/warszawa/restaurant/dyletanci',
-    logo: { src: 'michelin-guide-2026', w: 170, h: 169 },
-  },
-  {
-    name: 'The World’s 50 Best Discovery',
+    name: '50 Best Discovery',
     url: 'https://www.theworlds50best.com/discovery/Establishments/Poland/Warsaw/Dyletanci.html',
     logo: { src: '50best-discovery', w: 222, h: 71 },
   },
@@ -173,17 +173,17 @@ export const chefs: Person[] = [
     name: 'Rafał Hreczaniuk',
     role: { pl: 'Szef kuchni', en: 'Head chef' },
     bio: {
-      pl: 'Uczył się w dublińskich restauracjach Chapter One i L’Ecrivain, stażował w mediolańskiej La Fermata, a w Polsce pracował m.in. w Tamka 43. Gotuje lekko, wokół ryb i warzyw, a kartę zmienia razem z sezonem. Warzywa do kuchni przyjeżdżają z własnego gospodarstwa w Magnuszewie.',
-      en: 'Trained at Chapter One and L’Ecrivain in Dublin, staged at La Fermata in Milan and cooked at Tamka 43 in Warsaw. His cooking is light, built around fish and vegetables, and the menu follows the seasons. The vegetables come from the restaurant’s own farm in Magnuszew.',
+      pl: 'Rafał Hreczaniuk jest związany z Dyletantami od początku istnienia restauracji. Doświadczenie zdobywał w renomowanych restauracjach w Polsce i za granicą, w tym w wyróżnionych gwiazdkami Michelin Chapter One i L’Ecrivain w Dublinie oraz La Fermata w Mediolanie. W Polsce współpracował z Wojciechem Modestem Amaro w Le Palais du Jardin, a także współtworzył kuchnię warszawskiej Tamki 43. W 2015 roku otrzymał nominację do tytułu „Szef Jutra” przewodnika Gault & Millau.\n\nW Dyletantach tworzy krótkie, sezonowe menu, w którym szczególne miejsce zajmują ryby i warzywa. Inspiruje się między innymi kuchnią japońską, stawiając na równowagę smaków, jakość składników i świadome wykorzystanie technik kulinarnych. Wspólnie z Arturem Ogrodzińskim rozwija kuchnię opartą na szacunku do produktu i jego pochodzenia.',
+      en: 'Rafał Hreczaniuk has been with Dyletanci since its opening. He gained experience at renowned restaurants in Poland and abroad, including Michelin-starred Chapter One and L’Ecrivain in Dublin and La Fermata in Milan. In Poland, he worked with Wojciech Modest Amaro at Le Palais du Jardin and helped shape the kitchen at Warsaw’s Tamka 43. In 2015, he was nominated for Gault & Millau’s Chef of Tomorrow award.\n\nAt Dyletanci, he creates a short, seasonal menu with a particular focus on fish and vegetables. Drawing inspiration from Japanese cuisine, among others, he emphasises balance, ingredient quality and thoughtful culinary techniques. Together with Artur Ogrodziński, he develops a cuisine rooted in respect for ingredients and their origins.',
     },
   },
   {
     id: 'artur-ogrodzinski',
     name: 'Artur Ogrodziński',
-    role: { pl: 'Sous chef, współzałożyciel', en: 'Sous chef, co-founder' },
+    role: { pl: 'Sous chef', en: 'Sous chef' },
     bio: {
-      pl: 'Współtworzy Dyletantów od początku. Wychował się w Woli Magnuszewskiej i to on uprawia warzywa, które trafiają na talerze. Znany z wędlin dojrzewających, robionych tradycyjnymi włoskimi metodami.',
-      en: 'A co-founder of Dyletanci. He grew up in Wola Magnuszewska and grows the vegetables that end up on the plate. Known for charcuterie cured the traditional Italian way.',
+      pl: 'Artur Ogrodziński jest związany z Dyletantami od początku istnienia restauracji. Od lat współpracuje z Rafałem Hreczaniukiem, z którym wspólnie rozwija kuchnię opartą na sezonowości, jakości produktów i szacunku do ich pochodzenia.\n\nWychował się w Woli Magnuszewskiej, gdzie do dziś prowadzi uprawy warzyw wykorzystywanych w restauracyjnym menu. Bliska jest mu praca z produktem na każdym etapie, od jego uprawy, przez przygotowanie i przetwarzanie, aż po ostateczną formę na talerzu. To podejście znajduje odzwierciedlenie również w jego zainteresowaniu tradycyjnymi technikami kulinarnymi, w tym charcuterie i rzemieślniczym piekarnictwem.',
+      en: 'Artur Ogrodziński has been with Dyletanci since its opening. For years, he has worked alongside Rafał Hreczaniuk, developing a cuisine rooted in seasonality, ingredient quality and respect for their origins.\n\nHe grew up in Wola Magnuszewska, where he continues to grow vegetables used in the restaurant’s menu. He values working with ingredients at every stage, from cultivation through preparation and processing to their final presentation on the plate. This approach is also reflected in his interest in traditional culinary techniques, including charcuterie and artisan baking.',
     },
   },
 ]
@@ -199,10 +199,13 @@ export const sommeliers: Person[] = [
     },
   },
   {
-    id: 'sommelier-2',
-    name: '—',
+    id: 'aleksandra-harabasz',
+    name: 'Aleksandra Harabasz',
     role: { pl: 'Sommelier', en: 'Sommelier' },
-    bio: { pl: 'Biogram i portret uzupełnimy po otrzymaniu materiałów od restauracji.', en: 'Bio and portrait will be added once we receive the materials from the restaurant.' },
+    bio: {
+      pl: 'Aleksandra Harabasz zdobywała doświadczenie m.in. w krakowskiej Bottiglierii 1881 i kopenhaskim Geranium, restauracjach wyróżnionych odpowiednio dwiema i trzema gwiazdkami Michelin. Jest certyfikowaną sommelierką Court of Master Sommeliers na poziomie Advanced oraz posiada kwalifikacje WSET Level 3 Award in Wines i WSET Level 3 in Spirits z wyróżnieniem. W 2022 roku zajęła drugie miejsce w Mistrzostwach Polski Młodych Sommelierów.\n\nPoza pracą w restauracji zajmuje się edukacją winiarską, prowadząc degustacje i szkolenia oraz współtworząc projekt Nowofalowi. Łączy wiedzę o klasycznych regionach winiarskich z otwartością na mniej oczywiste kierunki i nowych producentów, szczególnie tych pracujących w sposób organiczny, biodynamiczny i niskointerwencyjny. W Dyletantach wspólnie z Janem Winiarskim rozwija kartę win, przywiązując dużą wagę do bezpośredniego kontaktu z gośćmi i dzielenia się wiedzą. W 2025 roku duet został wyróżniony nagrodą Michelin Sommelier Award.',
+      en: 'Aleksandra Harabasz gained her experience at, among others, Bottiglieria 1881 in Kraków and Geranium in Copenhagen, restaurants holding two and three Michelin stars respectively. She is a Court of Master Sommeliers Certified Sommelier at Advanced level and holds the WSET Level 3 Award in Wines and WSET Level 3 in Spirits with distinction. In 2022, she took second place in the Polish Young Sommelier Championship.\n\nBeyond the restaurant, she works in wine education, leading tastings and training sessions and co-creating the Nowofalowi project. She combines knowledge of the classic wine regions with an openness to less obvious directions and new producers, especially those working organically, biodynamically and with minimal intervention. At Dyletanci, she develops the wine list together with Jan Winiarski, placing great importance on direct contact with guests and sharing knowledge. In 2025, the duo received the Michelin Sommelier Award.',
+    },
   },
 ]
 
