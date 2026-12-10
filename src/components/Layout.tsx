@@ -121,10 +121,13 @@ export default function Layout({ locale }: { locale: Locale }) {
 
       {/* komputer: stała lewa kolumna — logo, nawigacja i wszystko, czego gość szuka; treść przewija się obok */}
       <aside className="side">
-        <Link className="side-logo" to={href(locale, 'home')} aria-label="Dyletanci">
-          <Logo />
-        </Link>
-        <AwardBadges />
+        {/* logo na szerokość rzędu wyróżnień (poprawka klienta 2026-12-10) */}
+        <div className="side-brand">
+          <Link className="side-logo" to={href(locale, 'home')} aria-label="Dyletanci">
+            <Logo />
+          </Link>
+          <AwardBadges />
+        </div>
         <nav className="side-nav" aria-label={ui.nav[locale]}>
           {NAV.map((n) => (
             <NavLink key={n.id} to={href(locale, n.id)}>

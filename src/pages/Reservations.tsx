@@ -5,7 +5,6 @@ import { settings } from '../content/site'
 import { Seo } from '../components/Seo'
 import { PageHead } from '../components/PageHead'
 import { Doodle } from '../components/Doodle'
-import { Pic } from '../components/Pic'
 
 const c = {
   title: { pl: 'Rezerwacje', en: 'Reservations' },
@@ -92,7 +91,6 @@ export default function Reservations({ locale: l }: { locale: Locale }) {
           </aside>
         </div>
       </section>
-      <Pic name="bar-dark" alt={l === 'pl' ? 'Bar restauracji wieczorem' : 'The restaurant bar in the evening'} className="strip-pic" sizes="100vw" tag={l === 'pl' ? 'Zdjęcie poglądowe' : 'Sample photo'} />
     </>
   )
 }

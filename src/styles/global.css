@@ -1478,7 +1478,7 @@ html.lenis {
   transition: opacity 0.32s ease, filter 0.32s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .lt-out .shell,
-.lt-out .side > :not(.side-logo):not(.badges),
+.lt-out .side > :not(.side-logo):not(.badges):not(.side-brand),
 .lt-out .top-nav,
 .lt-out .dock {
   opacity: 0;
@@ -2287,4 +2287,60 @@ html.lb-lock body {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
+}
+
+/* ───────── poprawki klienta 2026-12-10, runda 2 */
+/* zdjęcia poglądowe → zielone pola jak zaślepki portretów (do czasu sesji) */
+.pic-ph {
+  background: var(--green);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.pic-ph-label {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lime);
+}
+/* na zielonym tle pole odcina się jaśniejszym odcieniem i linią */
+.band:not(.band-light):not(.band-gold) .pic-ph {
+  background: rgb(232 228 217 / 0.06);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.pic-ph .on-pic {
+  color: var(--gold);
+  filter: none;
+}
+
+@media (min-width: 1180px) {
+  /* logo dokładnie na szerokość rzędu wyróżnień */
+  .side-brand {
+    display: grid;
+    gap: clamp(12px, 2.2vh, 22px);
+    width: max-content;
+    max-width: 100%;
+  }
+  .side-brand .side-logo svg {
+    display: block;
+    width: 0;
+    min-width: 100%;
+  }
+  .side-brand .badges {
+    margin: 0;
+    width: auto;
+    max-width: none;
+  }
+  /* stopka: linki i przełącznik języka są już w lewej kolumnie */
+  .foot-base {
+    display: none;
+  }
+  .foot-grid {
+    padding-bottom: clamp(32px, 4vw, 48px);
+  }
 }

@@ -14,7 +14,7 @@ const c = {
     en: 'Dyletanci restaurant, Koszykowa 47, Warsaw. Seasonal cooking, more than 1,100 wines, a tasting menu and lunch. Check opening hours, see the menu and book a table.',
   },
   h1: { pl: 'Prosta kuchnia. Bardzo długa karta win.', en: 'Simple cooking. A very long wine list.' },
-  heroAlt: { pl: 'Sala restauracji wieczorem, ciepłe światło lamp nad stolikami', en: 'The dining room in the evening, warm lamplight over the tables' },
+  heroAlt: { pl: 'Sala restauracji Dyletanci: nakryte stoliki, drewniane krzesła i okrągła miedziana lampa na ciemnej ścianie', en: 'The Dyletanci dining room: laid tables, wooden chairs and a round copper lamp on a dark wall' },
   ideaH: { pl: 'Precyzja w kuchni. Charakter wina. Swoboda przy stole.', en: 'Precision in the kitchen. Character in the wine. Ease at the table.' },
   ideaP: {
     pl: 'Dyletanci przy Koszykowej 47 w Warszawie to miejsce dla nowych odkryć, ale i powrotów do ulubionych smaków. Rafał Hreczaniuk i Artur Ogrodziński tworzą menu, w którym sezon, pochodzenie składników i świadomy dobór technik nadają ton każdemu daniu. Nagradzani sommelierzy - Jan Winiarski i Ola Harabasz - pomagają gościom odkrywać jedną z największych kart win w Polsce zgodnie z ich własnym gustem.',
@@ -43,7 +43,7 @@ export default function Home({ locale: l }: { locale: Locale }) {
       {/* Pierwszy ekran: samo zdjęcie, przyciski na nim. Hasło zostaje dla czytników i wyszukiwarek. */}
       <section className="hero">
         <h1 className="sr-only">{c.h1[l]}</h1>
-        <Pic name="interior-3" alt={c.heroAlt[l]} className="hero-pic" sizes="100vw" eager focus="50% 60%" tag={ui.sample[l]}>
+        <Pic name="dyletanci-sala" alt={c.heroAlt[l]} className="hero-pic" sizes="100vw" eager focus="50% 55%">
           <Doodle name="hand" className="on-pic hero-doodle" />
           <div className="hero-cta">
             <ReserveLink locale={l} className="btn btn-gold" />

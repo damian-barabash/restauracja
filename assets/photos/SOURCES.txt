@@ -32,3 +32,4 @@ steak-dark  https://images.unsplash.com/photo-1558030006-450675393462  (Unsplash
 wine-tasting  https://images.unsplash.com/photo-1568213816046-0ee1c42bd559  (Unsplash, zdjęcie poglądowe — do wymiany po sesji)
 bar-lights  https://images.unsplash.com/photo-1572116469696-31de0f17cc34  (Unsplash, zdjęcie poglądowe — do wymiany po sesji)
 bar-dark  https://images.unsplash.com/photo-1514933651103-005eec06c04b  (Unsplash, zdjęcie poglądowe — do wymiany po sesji)
+dyletanci-sala  ~/Downloads/dyletanci.jpeg  (zdjęcie od klienta 2026-12-10, sala z okrągłą lampą — pierwszy ekran)

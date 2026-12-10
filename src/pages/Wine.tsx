@@ -14,9 +14,8 @@ const c = {
     pl: 'Każde wielkie wino rodzi się z miejsca, lecz to ludzie, ich wizja i upływ czasu nadają mu wyjątkowy charakter. Nasza karta win odzwierciedla tę filozofię - łączy ciekawość, szacunek do rzemiosła i fascynację terroir. Jej sercem jest Burgundia - od skromnych apelacji po legendarne Grand Cru. Odkrywamy niuanse poszczególnych parceli, kunszt wybitnych winiarzy i piękno win dojrzewających z każdym rocznikiem. Szczególne miejsce zajmuje również Szampania, której różnorodność ukazujemy poprzez kultowe domy szampańskie, wizjonerskich producentów, rzadkie wina z pojedynczych parceli oraz fascynujący wpływ dojrzewania i momentu degorżowania. Nasza pasja odkrywania nie zna jednak granic. Od spokojnych wzgórz Jury i stromych winnic Austrii oraz Niemiec, po wschodzących producentów z RPA i Nowego Świata. Poszukujemy win autentycznych, wyrazistych i niosących historię wartą opowiedzenia. Francja i Włochy pozostają naszymi przewodnikami - miejscami, gdzie wielowiekowa tradycja spotyka się z odważnym duchem nowego pokolenia. Nasza karta win to coś więcej niż zbiór wyjątkowych butelek. To żywa opowieść o miejscach, które podziwiamy, winiarzach, którzy nas inspirują i odkryciach, którymi chcemy dzielić się z naszymi Gośćmi.',
     en: 'Every great wine is born of a place, but it is people, their vision and the passage of time that give it its unique character. Our wine list reflects this philosophy, combining curiosity, respect for craftsmanship and a fascination with terroir. Burgundy lies at its heart, from modest appellations to legendary Grands Crus. We explore the nuances of individual plots, the skill of outstanding winemakers and the beauty of wines evolving with each vintage. Champagne also holds a special place, with iconic houses, visionary producers, rare single-vineyard wines and the fascinating influence of ageing and disgorgement dates. Our passion for discovery knows no borders. From the quiet hills of the Jura and the steep vineyards of Austria and Germany to emerging producers in South Africa and the New World, we seek authentic, expressive wines with stories worth telling. France and Italy remain our guides, places where centuries of tradition meet the bold spirit of a new generation. Our wine list is more than a collection of exceptional bottles. It is a living story of places we admire, winemakers who inspire us and discoveries we wish to share with our guests.',
   },
-  full: { pl: 'Pełną kartę z rocznikami i cenami prowadzimy w Star Wine List.', en: 'We keep the full list with vintages and prices on Star Wine List.' },
+  full: { pl: 'Pełną kartę z rocznikami i cenami prowadzimy w Star Wine List', en: 'We keep the full list with vintages and prices on Star Wine List' },
   fullCta: { pl: 'Otwórz kartę w Star Wine List', en: 'Open the list on Star Wine List' },
-  w4: { pl: 'Winnica o wschodzie słońca', en: 'A vineyard at sunrise' },
   alt1: { pl: 'Kieliszek różowego wina na ciemnym tle', en: 'A glass of rosé against a dark background' },
 } satisfies Record<string, T>
 
@@ -46,7 +45,6 @@ export default function Wine({ locale: l }: { locale: Locale }) {
         </div>
       </section>
 
-      <Pic name="vineyard" alt={c.w4[l]} className="strip-pic" tag={ui.sample[l]} sizes="100vw" focus="50% 55%" />
     </>
   )
 }
