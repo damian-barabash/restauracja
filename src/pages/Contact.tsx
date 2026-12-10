@@ -1,7 +1,6 @@
 import { ui, type Locale, type T } from '../i18n'
 import { settings } from '../content/site'
 import { Seo } from '../components/Seo'
-import { Pic } from '../components/Pic'
 import { Doodle } from '../components/Doodle'
 import { Hours } from '../components/Hours'
 import { ReserveLink } from '../components/Layout'
@@ -15,7 +14,6 @@ const c = {
   },
   phone: { pl: 'Telefon', en: 'Phone' },
   getH: { pl: 'Dojazd', en: 'Getting here' },
-  groupNo: { pl: 'Rezerwacje grupowe', en: 'Group bookings' },
   groupH: { pl: 'Rezerwacje grupowe i przestrzeń na wyłączność', en: 'Group bookings & exclusive-use space' },
   group: {
     pl: 'Kolacje firmowe, urodziny i degustacje ustalamy indywidualnie: menu, wina i godzinę. Mamy też możliwość wydzielenia prywatnej przestrzeni.',
@@ -24,16 +22,35 @@ const c = {
   groupWho: { pl: 'Rezerwacje grupowe prowadzi', en: 'Group bookings are handled by' },
   write: { pl: 'Napisz w sprawie grupy', en: 'Write about a group booking' },
   subject: { pl: 'Rezerwacja grupowa', en: 'Group booking' },
-  alt: { pl: 'Zielony szyld z napisem Dyletanci przy wejściu do restauracji', en: 'The green Dyletanci sign by the restaurant entrance' },
 } satisfies Record<string, T>
 
 export default function Contact({ locale: l }: { locale: Locale }) {
   return (
     <>
       <Seo locale={l} id="contact" title={c.title[l]} description={c.desc[l]} />
+      <h1 className="sr-only">{c.title[l]}</h1>
+
+      {/* kolejność wg klienta (2026-12-10): przestrzeń na wyłączność → kontakt → mapa → godziny */}
+      <section className="band band-gold group-band" id="grupy">
+        <div className="wrap">
+          <h2 className="group-h">{c.groupH[l]}</h2>
+          <div className="group-body">
+            <p className="lead">{c.group[l]}</p>
+            <p>
+              {c.groupWho[l]} <strong>{settings.groups.contact}</strong>.
+            </p>
+            <div className="row">
+              <a className="btn btn-green" href={`mailto:${settings.email}?subject=${encodeURIComponent(c.subject[l])}`}>
+                {l === 'pl' ? settings.email : c.write[l]}
+              </a>
+              <ReserveLink locale={l} className="btn btn-line-green" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="band contact-band">
         <div className="wrap">
-          <h1 className="no">{c.title[l]}</h1>
           <div className="contact-main">
             <div>
               <h2>{ui.address[l]}</h2>
@@ -60,42 +77,24 @@ export default function Contact({ locale: l }: { locale: Locale }) {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="band band-light">
+        <div className="wrap contact">
+          <h2 className="sr-only">{c.getH[l]}</h2>
+          <MapCard locale={l} />
+        </div>
+      </section>
+
+      <section className="band contact-band">
+        <div className="wrap">
           <div className="contact-hours">
             <div className="contact-hours-side">
               <h2>{ui.hours[l]}</h2>
               <Doodle name="welcome" className="contact-doodle" />
             </div>
             <Hours locale={l} />
-          </div>
-        </div>
-      </section>
-
-      <section className="band band-light">
-        <div className="wrap contact">
-          <Pic name="brand-sign" alt={c.alt[l]} className="wide-pic" sizes="(min-width: 1200px) 1200px, 100vw" focus="50% 50%" />
-          <h2 className="sr-only">{c.getH[l]}</h2>
-          <MapCard locale={l} />
-        </div>
-      </section>
-
-      <section className="band band-gold" id="grupy">
-        <div className="wrap split">
-          <div>
-            <p className="no">{l === 'pl' ? c.groupNo[l] : settings.groups.hours[l]}</p>
-            <h2 className="h-xl">{c.groupH[l]}</h2>
-          </div>
-          <div className="split-text">
-            <p className="lead">{c.group[l]}</p>
-            <p>
-              {c.groupWho[l]} <strong>{settings.groups.contact}</strong>.
-            </p>
-            <div className="row">
-              <a className="btn btn-green" href={`mailto:${settings.email}?subject=${encodeURIComponent(c.subject[l])}`}>
-                {l === 'pl' ? settings.email : c.write[l]}
-              </a>
-              <ReserveLink locale={l} className="btn btn-line-green" />
-            </div>
-            <Doodle name="bell" className="group-doodle" />
           </div>
         </div>
       </section>

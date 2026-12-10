@@ -1,18 +1,18 @@
-import type { ReactNode } from 'react'
 import { Doodle, type DoodleName } from './Doodle'
 
-/** Nagłówek podstrony: numer sekcji jak w księdze znaku, duży tytuł, krótki lead i rysunek. */
-export function PageHead({ no, title, lead, doodle, children }: { no?: string; title: string; lead?: string; doodle?: DoodleName; children?: ReactNode }) {
+/**
+ * Nagłówek podstrony: duży tytuł z małym rysunkiem obok, pod nim lead na całą szerokość (jedna linia na komputerze).
+ * Bez numeru sekcji i bez pustych pól — poprawki klienta 2026-12-10.
+ */
+export function PageHead({ title, lead, doodle }: { title: string; lead?: string; doodle?: DoodleName }) {
   return (
     <header className="phead">
       <div className="wrap phead-in">
-        <div>
-          {no && <p className="no">{no}</p>}
+        <div className="phead-title">
           <h1>{title}</h1>
-          {lead && <p className="lead">{lead}</p>}
-          {children}
         </div>
         {doodle && <Doodle name={doodle} className="phead-doodle" />}
+        {lead && <p className="lead">{lead}</p>}
       </div>
     </header>
   )

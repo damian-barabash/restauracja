@@ -8,11 +8,11 @@ import { Doodle, type DoodleName } from '../components/Doodle'
 
 const portrait: T = { pl: 'Portret po sesji zdjęciowej', en: 'Portrait coming after the photo shoot' }
 
-function People({ locale: l, id, no, title, lead, desc, people, doodle, frame, next }: { locale: Locale; id: PageId; no?: string; title: T; lead: T; desc: T; people: Person[]; doodle: DoodleName; frame: DoodleName[]; next: { id: PageId; label: T } }) {
+function People({ locale: l, id, title, lead, desc, people, doodle, frame, next }: { locale: Locale; id: PageId; title: T; lead?: T; desc: T; people: Person[]; doodle: DoodleName; frame: DoodleName[]; next: { id: PageId; label: T } }) {
   return (
     <>
       <Seo locale={l} id={id} title={title[l]} description={desc[l]} />
-      <PageHead no={no} title={title[l]} lead={lead[l]} doodle={doodle} />
+      <PageHead title={title[l]} lead={lead?.[l]} doodle={doodle} />
       <section className="band band-light">
         <div className="wrap people">
           {people.map((p, i) => (
@@ -55,7 +55,6 @@ export function Sommeliers({ locale }: { locale: Locale }) {
     <People
       locale={locale}
       id="sommeliers"
-      no="03"
       title={{ pl: 'Sommelierzy', en: 'Sommeliers' }}
       lead={{ pl: 'Zapytaj o cokolwiek. Najlepsze butelki rzadko są na pierwszej stronie karty.', en: 'Ask anything. The best bottles are rarely on the first page of the list.' }}
       desc={{ pl: 'Sommelierzy restauracji Dyletanci w Warszawie. Poznaj ludzi, którzy opiekują się kartą ponad 1100 win.', en: 'The sommeliers of Dyletanci in Warsaw. Meet the people who look after a list of more than 1,100 wines.' }}
@@ -73,7 +72,6 @@ export function Chefs({ locale }: { locale: Locale }) {
       locale={locale}
       id="chefs"
       title={{ pl: 'Szefowie kuchni', en: 'Chefs' }}
-      lead={{ pl: 'Krótka karta, własne warzywa i dużo cierpliwości do produktu.', en: 'A short menu, home-grown vegetables and a lot of patience with the product.' }}
       desc={{ pl: 'Szefowie kuchni restauracji Dyletanci: Rafał Hreczaniuk i Artur Ogrodziński. Sezonowa kuchnia z własnych warzyw.', en: 'The chefs of Dyletanci: Rafał Hreczaniuk and Artur Ogrodziński. Seasonal cooking with home-grown vegetables.' }}
       people={chefs}
       doodle="serving"

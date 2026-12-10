@@ -2157,3 +2157,134 @@ html.lb-lock body {
 .split-text .lead + .lead {
   margin-top: 1em;
 }
+
+/* ───────── poprawki klienta 2026-12-10: mniej pustej przestrzeni */
+/* sekcje i nagłówki podstron — ciaśniej */
+.band {
+  padding-block: clamp(44px, 5vw, 80px);
+}
+.phead {
+  padding-block: clamp(32px, 4vw, 56px) clamp(28px, 3.4vw, 48px);
+}
+.phead h1 {
+  margin-bottom: 0;
+}
+/* tytuł + mały rysunek w jednym wierszu, lead pod spodem na całą szerokość */
+.phead-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 24px;
+}
+.phead-in > .phead-title {
+  container-type: inline-size;
+  min-width: 0;
+}
+.phead .lead {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding-right: 0;
+  margin: 0;
+}
+.phead .phead-doodle {
+  position: static;
+  width: clamp(56px, 6.5vw, 96px);
+}
+
+/* pasek „Dalej” zostaje niski — bez ogólnego odstępu sekcji */
+.band.next {
+  padding-block: 0;
+}
+.next a {
+  padding-block: clamp(22px, 2.6vw, 36px);
+}
+
+/* stopka: bez zielonego pola nad linią */
+.foot {
+  padding-top: 0;
+}
+.foot-peek {
+  display: none;
+}
+.foot-grid {
+  border-top: 0;
+}
+
+/* główna: karty menu — „Menu degustacyjne” w jednym wierszu, bez pustego pola pod kartami */
+.cards-home {
+  margin-bottom: 0;
+}
+.cards-home .card {
+  container-type: inline-size;
+  padding: clamp(22px, 2vw, 30px);
+}
+.cards-home h3 {
+  min-height: 0;
+  white-space: nowrap;
+  font-size: min(36px, 11.8cqi);
+}
+@media (max-width: 899px) {
+  .cards-home h3 {
+    font-size: min(36px, 9cqi);
+  }
+}
+
+/* menu: mniej miejsca nad À la carte i między kartami */
+.menu-body {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+.mcard {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+.mcard + .mcard {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+/* karta win: duży tytuł nad tekstem, większy tekst */
+.wine-intro {
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.5;
+  margin: 0;
+}
+/* pełna karta: jedno duże zdanie na środku + przycisk */
+.wine-full {
+  text-align: center;
+  padding-block: clamp(40px, 4.5vw, 72px);
+}
+.wine-full-h {
+  font-size: clamp(28px, 3.4vw, 54px);
+  max-width: 920px;
+  margin: 0 auto 24px;
+}
+
+/* kontakt: przestrzeń na wyłączność na początku — tytuł w jednej linii nad tekstem */
+.group-band {
+  padding-block: clamp(36px, 4vw, 64px);
+}
+.group-band .wrap {
+  container-type: inline-size;
+}
+.group-h {
+  font-size: clamp(30px, 7.5cqi, 52px);
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+.group-body {
+  max-width: 62ch;
+}
+.group-body .lead {
+  margin-top: 0;
+}
+.group-body .row {
+  margin-top: 20px;
+}
+@media (min-width: 1000px) {
+  .group-h {
+    white-space: nowrap;
+    font-size: min(76px, 4.55cqi);
+  }
+}
+.contact-hours {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

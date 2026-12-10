@@ -62,7 +62,6 @@ export default function Home({ locale: l }: { locale: Locale }) {
           <div className="split-text">
             <p className="lead">{c.ideaP[l]}</p>
             <p className="lead">{c.ideaP2[l]}</p>
-            <Doodle name="cheese" className="idea-doodle" />
           </div>
         </div>
       </section>
@@ -79,7 +78,6 @@ export default function Home({ locale: l }: { locale: Locale }) {
               </Link>
             ))}
           </div>
-          <Doodle name="serving" className="cards-doodle" />
         </div>
       </section>
 

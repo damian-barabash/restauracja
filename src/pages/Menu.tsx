@@ -27,7 +27,7 @@ export default function Menu({ locale: l }: { locale: Locale }) {
   return (
     <>
       <Seo locale={l} id="menu" title={c.title[l]} description={c.desc[l]} />
-      <PageHead no="01" title={c.title[l]} lead={c.lead[l]} doodle="wineList" />
+      <PageHead title={c.title[l]} lead={c.lead[l]} doodle="wineList" />
 
       <nav className="tabs" aria-label={c.jump[l]}>
         <div className="wrap">
