@@ -16,6 +16,7 @@ const names = Object.keys(sizes)
 fs.writeFileSync(new URL('../src/components/Doodle.tsx', import.meta.url), `// PLIK GENEROWANY przez tools/build-doodles.mjs — nie edytować ręcznie.
 // Rysunek jest maską nałożoną na kolor tekstu (currentColor), więc przyjmuje kolor miejsca, w którym stoi.
 import type { CSSProperties } from 'react'
+import { SHOW_DOODLES } from '../lib/flags'
 
 export type DoodleName = ${names.map((n) => `'${n}'`).join(' | ')}
 
@@ -25,6 +26,7 @@ ${names.map((n) => `  ${n}: [${sizes[n].join(', ')}],`).join('\n')}
 }
 
 export function Doodle({ name, className }: { name: DoodleName; className?: string }) {
+  if (!SHOW_DOODLES) return null
   const [w, h] = DOODLE_SIZE[name]
   const style = { '--d': \`url(\${import.meta.env.BASE_URL}doodles/\${name}.svg)\`, aspectRatio: \`\${w} / \${h}\` } as CSSProperties
   return (

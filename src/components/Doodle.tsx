@@ -1,6 +1,7 @@
 // PLIK GENEROWANY przez tools/build-doodles.mjs — nie edytować ręcznie.
 // Rysunek jest maską nałożoną na kolor tekstu (currentColor), więc przyjmuje kolor miejsca, w którym stoi.
 import type { CSSProperties } from 'react'
+import { SHOW_DOODLES } from '../lib/flags'
 
 export type DoodleName = 'tasting' | 'cheese' | 'grapes' | 'welcome' | 'hand' | 'pouring' | 'wineList' | 'bottle' | 'barrel' | 'baguette' | 'flower' | 'bell' | 'serving' | 'corkscrew' | 'order'
 
@@ -24,6 +25,7 @@ export const DOODLE_SIZE: Record<DoodleName, [number, number]> = {
 }
 
 export function Doodle({ name, className }: { name: DoodleName; className?: string }) {
+  if (!SHOW_DOODLES) return null
   const [w, h] = DOODLE_SIZE[name]
   const style = { '--d': `url(${import.meta.env.BASE_URL}doodles/${name}.svg)`, aspectRatio: `${w} / ${h}` } as CSSProperties
   return (
