@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router-dom'
 import { NAV, href, ui, type Locale, type PageId } from '../i18n'
 import { awards, settings } from '../content/site'
@@ -166,14 +166,17 @@ export default function Layout({ locale }: { locale: Locale }) {
         </div>
       </aside>
 
-      <div id="drawer" className="drawer" hidden={!open} data-lenis-prevent>
-        <nav aria-label={ui.nav[locale]}>
-          {NAV.map((n) => (
-            <NavLink key={n.id} to={href(locale, n.id)}>
+      <div id="drawer" className={`drawer${open ? ' is-open' : ''}`} inert={!open} data-lenis-prevent>
+        {/* klik w link od razu zwija menu — pod nim wjeżdża kurtyna przejścia */}
+        <nav aria-label={ui.nav[locale]} onClick={(e) => (e.target as Element).closest('a') && setOpen(false)}>
+          {NAV.map((n, i) => (
+            <NavLink key={n.id} to={href(locale, n.id)} style={{ '--i': i } as CSSProperties}>
               {n.label[locale]}
             </NavLink>
           ))}
-          <NavLink to={href(locale, 'reservations')}>{ui.reserve[locale]}</NavLink>
+          <NavLink to={href(locale, 'reservations')} style={{ '--i': NAV.length } as CSSProperties}>
+            {ui.reserve[locale]}
+          </NavLink>
         </nav>
         <div className="drawer-info">
           <Hours locale={locale} compact />

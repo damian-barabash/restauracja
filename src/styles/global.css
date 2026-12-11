@@ -2344,3 +2344,39 @@ html.lb-lock body {
     padding-bottom: clamp(32px, 4vw, 48px);
   }
 }
+
+/* ───────── menu na telefonie: animacja otwierania i zamykania (2026-12-10) */
+.drawer {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.34s cubic-bezier(0.6, 0, 0.3, 1),
+    visibility 0s linear 0.34s;
+}
+.drawer.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+.drawer nav a,
+.drawer-info {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+.drawer.is-open nav a,
+.drawer.is-open .drawer-info {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(0.16s + var(--i, 0) * 0.05s);
+}
+.drawer.is-open .drawer-info {
+  --i: 7;
+}
